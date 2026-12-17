@@ -4,46 +4,49 @@ using System.Text;
 
 namespace MauiApp2
 {
-    public static string? ToNumber(string raw)
+    public static class PhonewordTranslator
     {
-        if (string.IsNullOrWhiteSpace(raw))
-            return null;
-
-        raw = raw.ToUpperInvariant();
-
-        var newNumber = new StringBuilder();
-        foreach (var c in raw)
+        public static string? ToNumber(string raw)
         {
-            if (" -0123456789".Contains(c))
-                newNumber.Append(c);
-            else
+            if (string.IsNullOrWhiteSpace(raw))
+                return null;
+
+            raw = raw.ToUpperInvariant();
+
+            var newNumber = new StringBuilder();
+            foreach (var c in raw)
             {
-                var result = TranslateToNumber(c);
-                if (result != null)
-                    newNumber.Append(result);                
+                if (" -0123456789".Contains(c))
+                    newNumber.Append(c);
                 else
-                    return null;
+                {
+                    var result = TranslateToNumber(c);
+                    if (result != null)
+                        newNumber.Append(result);
+                    else
+                        return null;
+                }
             }
+            return newNumber.ToString();
         }
-        return newNumber.ToString();
-    }
-
-    static bool Contains(this string keyString, char c)
-    {
-        return keyString.IndexOf(c) >= 0;
-    }
-
-    static readonly string[] digits = {
-        "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"
-    };
-
-    static int? TranslateToNumber(char c)
-    {
-        for (int i = 0; i < digits.Length; i++)
+        static bool Contains(this string keyString, char c)
         {
-            if (digits[i].Contains(c))
-                return 2 + i;
+            return keyString.IndexOf(c) >= 0;
         }
-        return null;
+
+        static readonly string[] digits = {
+        "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ" };
+
+        static int? TranslateToNumber(char c)
+        {
+            for (int i = 0; i < digits.Length; i++)
+            {
+                if (digits[i].Contains(c))
+                    return 2 + i;
+            }
+            return null;
+        }
     }
+
 }
+
