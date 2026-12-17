@@ -28,7 +28,19 @@
         {
             if(await this.DisplayAlertAsync("Dial a Number", "Would you like to call" + translatedNumber + "?", "Yes", "No"))
             {
-                
+                try
+                {
+                    if (PhoneDialer.Default.IsSupported && !string.IsNullOrWhiteSpace(translatedNumber))
+                        PhoneDialer.Default.Open(translatedNumber);
+                }
+                catch(ArgumentNullException anEx)
+                {                    
+                    await this.DisplayAlertAsync("Unable to dial", "Phone number was not valid.", "OK");
+                }                
+                catch (Exception ex)
+                {
+                    await this.DisplayAlertAsync("Unable to dial", "Phone dialing failed: " , "OK");
+                }                
             }
         }
 
