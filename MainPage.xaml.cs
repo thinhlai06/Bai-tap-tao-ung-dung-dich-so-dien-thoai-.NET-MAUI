@@ -2,23 +2,28 @@
 {
     public partial class MainPage : ContentPage
     {
+        string? translatedNumber;
         int count = 0;
 
         public MainPage()
         {
             InitializeComponent();
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private void OnTranslate(object sender, EventArgs e)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
+            string enteredNumber = PhoneNumberText.Text;
+            translatedNumber = PhoneNumberText.Text.ToNumber(enteredNumber);
+            if (!string.IsNullOrEmpty(translatedNumber))
+            {
+                CallButton.IsEnabled = true;
+                CallButton.Text = "Call " + translatedNumber;
+            }
             else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            {
+                CallButton.IsEnabled = false;
+                CallButton.Text = "Call";
+            }
         }
+
     }
 }
