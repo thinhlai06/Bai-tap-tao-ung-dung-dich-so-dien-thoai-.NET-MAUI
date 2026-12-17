@@ -12,7 +12,7 @@
         private void OnTranslate(object sender, EventArgs e)
         {
             string enteredNumber = PhoneNumberText.Text;
-            translatedNumber = PhoneNumberText.Text.ToNumber(enteredNumber);
+            translatedNumber = PhonewordTranslator.ToNumber(enteredNumber);
             if (!string.IsNullOrEmpty(translatedNumber))
             {
                 CallButton.IsEnabled = true;
@@ -22,6 +22,13 @@
             {
                 CallButton.IsEnabled = false;
                 CallButton.Text = "Call";
+            }
+        }
+        async void OnCall(object sender, System.EventArgs e)
+        {
+            if(await this.DisplayAlertAsync("Dial a Number", "Would you like to call" + translatedNumber + "?", "Yes", "No"))
+            {
+                
             }
         }
 
